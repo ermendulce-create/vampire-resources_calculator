@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAME OF VAMPIRES RESOURCES CALCULATOR</title>
+  <meta name="description" content="Calculator for Intimacy and Attraction resources in Game of Vampires." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0b0f; --panel:#121320; --ink:#e5e7eb; --muted:#9ca3af; --line:rgba(255,255,255,0.08);
+      --accent:#b91c1c; --accent2:#7f1d1d; --good:#22c55e; --warn:#eab308; --bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0}
+    body{font-family:'Inter',system-ui,Segoe UI,Roboto,Arial; color:var(--ink); background:
+      radial-gradient(900px 600px at 80% -10%, rgba(185,28,28,.12), transparent 60%),
+      radial-gradient(800px 600px at 10% 110%, rgba(185,28,28,.08), transparent 50%),
+      var(--bg);}
+    .wrap{max-width:1100px; margin:0 auto; padding:20px}
+    header{display:grid; justify-items:center; gap:8px; text-align:center; margin:10px 0 20px}
+    .title{font-family:'Cinzel',serif; font-weight:800; font-size:clamp(22px,4vw,38px); letter-spacing:.5px; text-shadow:0 0 22px rgba(185,28,28,.3)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); border:1px solid var(--line); border-radius:18px; padding:16px}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    @media (max-width:960px){ .grid{grid-template-columns:1fr} }
+
+    h2{font-family:'Cinzel',serif; margin:10px 0 6px}
+    .items{display:grid; grid-template-columns: 1fr 100px 110px; gap:10px; align-items:center}
+    .head{color:var(--muted); font-weight:700; padding:6px 8px; border-bottom:1px solid var(--line)}
+    .row{display:contents}
+    .name{display:flex; align-items:center; gap:10px; padding:6px 8px}
+    .name img{width:34px; height:34px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:#0f0f15}
+    .qty input{width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#0e0f17; color:var(--ink); text-align:center}
+    .per{color:var(--muted); font-weight:600}
+
+    .foot{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line)}
+    .total{font-weight:800; font-size:18px}
+
+    .toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+    .btn{cursor:pointer; padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:linear-gradient(180deg,#1a1b2a,#121320); color:var(--ink); font-weight:700}
+    .btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent2)); border:none}
+    .note{color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">GAME OF VAMPIRES RESOURCES CALCULATOR</div>
+      <div class="note">Enter quantities to calculate your total <strong>Intimacy</strong> and <strong>Attraction</strong> points. Random-range items use the average by default; you can also roll randomness.</div>
+    </header>
+
+    <section class="grid">
+      <!-- INTIMACY CARD -->
+      <div class="card" id="intimacy">
+        <h2>Intimacy</h2>
+        <div class="items">
+          <div class="head">Item (Insert Picture)</div>
+          <div class="head">Per Item</div>
+          <div class="head">Quantity</div>
+
+          <!-- Fixed-value items -->
+          <div class="row">
+            <div class="name"><img src="images/gift-box.png" alt="Gift Box"><span>Gift Box</span></div>
+            <div class="per" data-type="fixed" data-value="1">+1</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_gift"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/deluxe-gift-box.png" alt="Deluxe Gift Box"><span>Deluxe Gift Box</span></div>
+            <div class="per" data-type="fixed" data-value="2">+2</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_deluxe"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/premium-gift-box.png" alt="Premium Gift Box"><span>Premium Gift Box</span></div>
+            <div class="per" data-type="fixed" data-value="5">+5</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_premium"/></div>
+          </div>
+
+          <!-- Random-range items -->
+          <div class="row">
+            <div class="name"><img src="images/intimacy-purse.png" alt="Intimacy Purse"><span>Intimacy Purse</span></div>
+            <div class="per" data-type="range" data-min="1" data-max="4">1–4</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_purse"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/intimacy-bag.png" alt="Intimacy Bag"><span>Intimacy Bag</span></div>
+            <div class="per" data-type="range" data-min="5" data-max="8">5–8</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_bag"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/intimacy-case.png" alt="Intimacy Case"><span>Intimacy Case</span></div>
+            <div class="per" data-type="range" data-min="4" data-max="50">4–50</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_case"/></div>
+          </div>
+
+          <!-- Coins -->
+          <div class="row">
+            <div class="name"><img src="images/demon-coin.png" alt="Demon Coin"><span>Demon Coin</span></div>
+            <div class="per" data-type="fixed" data-value="1">+1</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_demon"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/bronze-demon-coin.png" alt="Bronze Demon Coin"><span>Bronze Demon Coin</span></div>
+            <div class="per" data-type="fixed" data-value="2">+2</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_bronze"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/silver-demon-coin.png" alt="Silver Demon Coin"><span>Silver Demon Coin</span></div>
+            <div class="per" data-type="fixed" data-value="5">+5</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_silver"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/gold-demon-coin.png" alt="Gold Demon Coin"><span>Gold Demon Coin</span></div>
+            <div class="per" data-type="fixed" data-value="25">+25</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="int_gold"/></div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <div class="toolbar">
+            <button class="btn" data-action="roll" data-scope="intimacy">Roll randomness</button>
+            <button class="btn" data-action="clear" data-scope="intimacy">Clear</button>
+          </div>
+          <div class="total">Total Intimacy: <span id="total-intimacy">0</span></div>
+        </div>
+      </div>
+
+      <!-- ATTRACTION CARD -->
+      <div class="card" id="attraction">
+        <h2>Attraction</h2>
+        <div class="items">
+          <div class="head">Item (Insert Picture)</div>
+          <div class="head">Per Item</div>
+          <div class="head">Quantity</div>
+
+          <!-- Fixed-value bouquets & texts -->
+          <div class="row">
+            <div class="name"><img src="images/rose-bouquet.png" alt="Rose Bouquet"><span>Rose Bouquet</span></div>
+            <div class="per" data-type="fixed" data-value="1">+1</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_rose"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/azure-bouquet.png" alt="Azure Bouquet"><span>Azure Bouquet</span></div>
+            <div class="per" data-type="fixed" data-value="2">+2</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_azure"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/indigo-bouquet.png" alt="Indigo Bouquet"><span>Indigo Bouquet</span></div>
+            <div class="per" data-type="fixed" data-value="5">+5</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_indigo"/></div>
+          </div>
+
+          <!-- Random-range charm items -->
+          <div class="row">
+            <div class="name"><img src="images/charm-phial.png" alt="Charm Phial"><span>Charm Phial</span></div>
+            <div class="per" data-type="range" data-min="1" data-max="4">1–4</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_phial"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/charm-bottle.png" alt="Charm Bottle"><span>Charm Bottle</span></div>
+            <div class="per" data-type="range" data-min="5" data-max="8">5–8</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_bottle"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/charm-box.png" alt="Charm Box"><span>Charm Box</span></div>
+            <div class="per" data-type="range" data-min="4" data-max="50">4–50</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_box"/></div>
+          </div>
+
+          <!-- Texts / Gilded -->
+          <div class="row">
+            <div class="name"><img src="images/spectral-text.png" alt="Spectral Text"><span>Spectral Text</span></div>
+            <div class="per" data-type="fixed" data-value="1">+1</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_spectral"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/nocturnal-text.png" alt="Nocturnal Text"><span>Nocturnal Text</span></div>
+            <div class="per" data-type="fixed" data-value="2">+2</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_nocturnal"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/sanguine-text.png" alt="Sanguine Text"><span>Sanguine Text</span></div>
+            <div class="per" data-type="fixed" data-value="5">+5</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_sanguine"/></div>
+          </div>
+          <div class="row">
+            <div class="name"><img src="images/gilded.png" alt="Gilded"><span>Gilded</span></div>
+            <div class="per" data-type="fixed" data-value="25">+25</div>
+            <div class="qty"><input type="number" min="0" value="0" data-key="att_gilded"/></div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <div class="toolbar">
+            <button class="btn" data-action="roll" data-scope="attraction">Roll randomness</button>
+            <button class="btn" data-action="clear" data-scope="attraction">Clear</button>
+          </div>
+          <div class="total">Total Attraction: <span id="total-attraction">0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card" style="margin-top:16px">
+      <div class="foot">
+        <div class="toolbar">
+          <button class="btn primary" id="shareBtn">Share current inputs</button>
+          <button class="btn" id="resetAll">Reset all</button>
+        </div>
+        <div class="total">Grand Total: <span id="grand-total">0</span></div>
+      </div>
+      <div class="note" style="margin-top:8px">Random-range items default to the <strong>average</strong> of their range when calculating totals. Use <em>Roll randomness</em> to simulate actual random outcomes for the entered quantities.</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // Calculate totals for a section (intimacy|attraction)
+    function calcSectionTotal(sectionEl, useRoll=false){
+      let total = 0;
+      const rows = $$('.row', sectionEl);
+      for (const row of rows){
+        const per = $('.per', row);
+        const qtyInput = $('input', row);
+        const qty = parseInt(qtyInput.value||'0', 10);
+        if (!qty) continue;
+        const type = per.dataset.type;
+        if (type === 'fixed'){
+          const v = parseFloat(per.dataset.value);
+          total += v * qty;
+        } else if (type === 'range'){
+          const min = parseFloat(per.dataset.min);
+          const max = parseFloat(per.dataset.max);
+          if (useRoll){
+            // simulate random per-item points, summed
+            for (let i=0;i<qty;i++){
+              // inclusive integer
+              total += Math.floor(Math.random()*(max-min+1))+min;
+            }
+          } else {
+            // average expectation
+            total += ((min+max)/2) * qty;
+          }
+        }
+      }
+      return Math.round(total*100)/100; // 2 decimals just in case
+    }
+
+    function updateTotals(){
+      const tInt = calcSectionTotal($('#intimacy'));
+      const tAtt = calcSectionTotal($('#attraction'));
+      $('#total-intimacy').textContent = tInt;
+      $('#total-attraction').textContent = tAtt;
+      $('#grand-total').textContent = Math.round((tInt+tAtt)*100)/100;
+    }
+
+    // Bind input listeners
+    $$('input').forEach(inp => inp.addEventListener('input', updateTotals));
+
+    // Clear buttons
+    $$('[data-action="clear"]').forEach(btn => btn.addEventListener('click', () => {
+      const scope = btn.dataset.scope; // intimacy|attraction
+      $$('#'+scope+' input').forEach(inp => { inp.value = 0; });
+      updateTotals();
+    }));
+
+    // Roll randomness buttons
+    $$('[data-action="roll"]').forEach(btn => btn.addEventListener('click', () => {
+      const scope = btn.dataset.scope;
+      const sectionEl = $('#'+scope);
+      const rolled = calcSectionTotal(sectionEl, true);
+      if (scope==='intimacy') $('#total-intimacy').textContent = rolled;
+      else $('#total-attraction').textContent = rolled;
+      const g = parseFloat($('#total-intimacy').textContent||'0') + parseFloat($('#total-attraction').textContent||'0');
+      $('#grand-total').textContent = Math.round(g*100)/100;
+    }));
+
+    // Share current inputs via URL params
+    $('#shareBtn').addEventListener('click', () => {
+      const params = new URLSearchParams();
+      $$('input').forEach(inp => params.set(inp.dataset.key, inp.value||'0'));
+      const url = `${location.origin}${location.pathname}?${params.toString()}`;
+      navigator.clipboard.writeText(url).then(()=>{
+        const old = $('#shareBtn').textContent; $('#shareBtn').textContent = 'Link copied!';
+        setTimeout(()=> $('#shareBtn').textContent = old, 1400);
+      });
+    });
+
+    // Load from URL params if present
+    (function loadFromQuery(){
+      const q = new URLSearchParams(location.search);
+      $$('input').forEach(inp => { if (q.has(inp.dataset.key)) inp.value = q.get(inp.dataset.key); });
+    })();
+
+    // Initial calc
+    updateTotals();
+
+    // Optional helper: prevent negative values
+    $$('input[type="number"]').forEach(inp => {
+      inp.addEventListener('blur', () => { if (parseInt(inp.value||'0',10) < 0) inp.value = 0; updateTotals(); });
+    });
+  </script>
+</body>
+</html>
